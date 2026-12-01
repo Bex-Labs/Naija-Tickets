@@ -11,6 +11,7 @@ import {
   Ticket,
   Users,
   Tag,
+  Sparkles,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { OrganiserSalesAnalytics } from '@/components/organiser-sales-analytics';
@@ -18,6 +19,7 @@ import { OrganiserPayouts } from '@/components/organiser-payouts';
 import { OrganiserPromoCodes } from '@/components/organiser-promo-codes';
 import { OrganiserAttendees } from '@/components/organiser-attendees';
 import { AccountSignOut } from '@/components/account-sign-out';
+import { NaijaTicketAi } from '@/components/naija-ticket-ai';
 import { OrganiserIntegrations } from '@/components/organiser-integrations';
 import { OrganiserSettings } from '@/components/organiser-settings';
 import { OrganiserVerificationAlert } from '@/components/organiser-verification-alert';
@@ -40,7 +42,8 @@ type View =
   | 'attendees'
   | 'promos'
   | 'payouts'
-  | 'integrations';
+  | 'integrations'
+  | 'ai';
 type OrganiserProfile = {
   name: string;
   description: string;
@@ -195,6 +198,7 @@ export function OrganiserWorkspace() {
     { id: 'attendees', label: 'Attendees', icon: Users },
     { id: 'editor', label: 'Create event', icon: Plus },
     { id: 'integrations', label: 'Developers & Integrations', icon: Code2 },
+    { id: 'ai', label: 'Naija-Ticket AI', icon: Sparkles },
     { id: 'settings', label: 'Settings', icon: Settings },
   ] as const;
   return (
@@ -424,6 +428,7 @@ export function OrganiserWorkspace() {
           {view === 'payouts' && (
             <OrganiserPayouts onOpenSettings={() => setView('settings')} />
           )}
+          {view === 'ai' && <NaijaTicketAi />}
           {view === 'integrations' && <OrganiserIntegrations />}
           {view === 'settings' && <OrganiserSettings />}
         </section>
